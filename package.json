@@ -1,0 +1,26 @@
+{
+  "name": "@zhubby/skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "通过官方 skills CLI 分发的个人 agent 技能库",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhubby/skills.git"
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "packageManager": "npm@10.9.4",
+  "scripts": {
+    "skill:new": "node scripts/new-skill.mjs",
+    "skills:check": "node scripts/check-skills.mjs",
+    "test": "node --test",
+    "check": "npm run skills:check && npm test"
+  },
+  "devDependencies": {
+    "skills": "1.9.0",
+    "yaml": "2.9.1"
+  }
+}

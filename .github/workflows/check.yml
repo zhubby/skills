@@ -1,0 +1,28 @@
+# [INPUT]: 依赖 .nvmrc、package-lock.json 与 npm run check。
+# [OUTPUT]: 为 push 和 pull request 提供技能内容与分发检查结果。
+# [POS]: .github/workflows/ 的唯一校验工作流。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+name: Check skills
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check

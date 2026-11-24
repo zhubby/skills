@@ -2,8 +2,9 @@
 
 个人 agent 技能库。采用 [Agent Skills](https://agentskills.io/specification) 格式，通过 [skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 分发，供 Codex、Claude Code、Cursor 等 agent 使用。
 
-当前包含 **1 个可安装技能**：
+当前包含 **2 个可安装技能**：
 
+- `3dprint`：独立的 FDM 3D 打印技能，覆盖建模与修改、多盘 3MF、材料映射、局部绒毛、切片验证、设备发送与成品评估。按现场可用的 CAD、切片器和设备接口执行，无需专用项目框架。
 - `makerworld`：复用已登录的 MakerWorld 中国站浏览器，查找、比较和推荐 3D 打印模型；审计发布素材、上传源模型或打印配置，并核验草稿及发布状态。已实测原创源模型提交至审核中，公开成功与二次创作流程尚未实测。
 
 ## 安装技能
@@ -31,6 +32,9 @@ npx skills add zhubby/skills
 
 # 为当前项目中的 Codex 和 Claude Code 安装 MakerWorld 技能
 npx skills add zhubby/skills --skill makerworld --agent codex claude-code
+
+# 为当前项目安装 3D 打印技能
+npx skills add zhubby/skills --skill 3dprint --agent codex claude-code
 
 # 为当前用户全局安装
 npx skills add zhubby/skills --skill makerworld --global
@@ -92,7 +96,7 @@ skills/
 
 ## 仓库结构
 
-- `skills/`：可分发技能，当前包含 `makerworld`。
+- `skills/`：可分发技能，当前包含 `3dprint` 与 `makerworld`。
 - `templates/`：技能草稿模板。
 - `scripts/`：新建与校验命令。
 - `tests/`：命令行为和分发测试。

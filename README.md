@@ -2,9 +2,10 @@
 
 个人 agent 技能库。采用 [Agent Skills](https://agentskills.io/specification) 格式，通过 [skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 分发，供 Codex、Claude Code、Cursor 等 agent 使用。
 
-当前包含 **2 个可安装技能**：
+当前包含 **3 个可安装技能**：
 
 - `3dprint`：独立的 FDM 3D 打印技能，覆盖建模与修改、多盘 3MF、材料映射、局部绒毛、预设来源与重开参数检查、设备发送及成品评估。按现场可用的 CAD、切片器和设备接口执行，无需专用项目框架。
+- `bailian-imagegen`：用阿里云百炼千问图像模型生成和编辑位图。支持文本、参考图、同一提示词的多个变体及本地 PNG 输出。运行需要 Python 3 和对应地域的 `DASHSCOPE_API_KEY`。
 - `makerworld`：复用已登录的 MakerWorld 中国站浏览器，查找、比较和推荐 3D 打印模型；审计发布素材、上传源模型或打印配置，排查配置拒绝，并核验草稿及发布状态。已核验原创源模型公开；打印配置已取得拒绝原因并完成本地修复，修订文件重传接受、配置公开及二次创作流程尚未验证。
 
 ## 安装技能
@@ -96,7 +97,7 @@ skills/
 
 ## 仓库结构
 
-- `skills/`：可分发技能，当前包含 `3dprint` 与 `makerworld`。
+- `skills/`：可分发技能，当前包含 `3dprint`、`bailian-imagegen` 与 `makerworld`。
 - `templates/`：技能草稿模板。
 - `scripts/`：新建与校验命令。
 - `tests/`：命令行为和分发测试。
